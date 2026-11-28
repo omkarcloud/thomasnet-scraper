@@ -1,0 +1,74 @@
+query getCompaniesList($input: GetCompaniesListInput!) {
+  GetCompaniesList(input: $input) {
+    ...CompanyBasicInfo
+  }
+}
+
+fragment CompanyBasicInfo on Company {
+  tgramsId
+  name
+  logoUrl
+  logoTitle
+  website
+  isClaimed
+  xometryVerified
+  isAdvertiser
+  isTopResponder
+  primaryPhone
+  description
+  descriptionByCompany
+  annualSales
+  numberEmployees
+  yearFounded
+  otherActivities
+  premiums
+  address {
+    address1
+    address2
+    address3
+    city
+    state
+    stateName
+    zip
+    zip4
+    country
+    county
+    latitude
+    longitude
+  }
+  tier
+  type
+  isMultiLocation
+  mainLocationTgramsId
+  mainLocationName
+  locationTypes {
+    id
+    name
+  }
+  heading {
+    headingId
+    name
+    naturalName
+    familyName
+    familyId
+    description
+    url
+  }
+  headings {
+    headingId
+    name
+    familyName
+    description
+    url
+  }
+  personnel {
+    name
+    title
+  }
+  catalogType
+  social {
+    accountId
+    type
+  }
+  isAffiliationPage
+}

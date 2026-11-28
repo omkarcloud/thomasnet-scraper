@@ -1,0 +1,11 @@
+services:
+  thomasnet-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # Optional: your own connection is all it needs, so leave this unset.
+      # Set a proxy only if your IP gets blocked.
+      # - THOMASNET_PROXY=http://user:pass@host:port

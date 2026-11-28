@@ -1,0 +1,178 @@
+query getSearchResultsPageInformation($headingId: String!, $area: String = null, $state: String = null, $text: String = null, $zip: String = null, $distance: Int = null, $filters: [FilterInput!], $withCertifications: Boolean = false, $withCertificationTotals: Boolean = false, $withHeadingBrands: Boolean = false, $fullInformation: Boolean = false, $sortType: SortType = null, $limit: Int = 25, $offset: Int = null, $limitPerType: Int = null, $unique: Boolean = false, $reducedInformation: Boolean = false, $targetedCompaniesLimit: Int = 100, $withTargetedCompanies: Boolean = false, $withCapabilities: Boolean = false) {
+  GetCompanies(
+    input: {headingId: $headingId, area: $area, state: $state, text: $text, zip: $zip, distance: $distance, filters: $filters}
+    pageInput: {limit: $limit, offset: $offset}
+    sortInput: $sortType
+  ) {
+    ...CompanyFromSearchResultReduced
+    ...CompanyFromSearchResultFullInfo @include(if: $fullInformation)
+    videoTypes @include(if: $reducedInformation)
+    capabilities @include(if: $withCapabilities) {
+      type
+      names
+    }
+    certifications(limitPerType: $limitPerType, unique: $unique) @include(if: $withCertifications) {
+      ...CertificationInfo
+    }
+    certificationTotals @include(if: $withCertificationTotals) {
+      type
+      count
+    }
+    headingBrands(limit: null) @include(if: $withHeadingBrands) {
+      name
+    }
+  }
+  GetCompaniesCount(
+    input: {headingId: $headingId, area: $area, state: $state, text: $text, zip: $zip, distance: $distance, filters: $filters}
+  )
+  GetFilters(
+    input: {headingId: $headingId, area: $area, state: $state, text: $text, zip: $zip, distance: $distance, filters: $filters}
+  ) {
+    __typename
+    ... on FilterCity {
+      id
+      section
+    }
+    ... on FilterCertification {
+      id
+      section
+      label
+      count
+      group
+    }
+    ... on FilterLocationServed {
+      id
+      section
+      label
+      urlSlug
+      count
+      country
+      isExposureSeoRules
+    }
+    ... on FilterOther {
+      id
+      section
+      label
+      count
+    }
+    ... on FilterRelatedCategory {
+      id
+      section
+      label
+      naturalName
+      urlSlug
+    }
+  }
+  GetHeading(headingId: $headingId) {
+    id
+    name
+    naturalName
+    urlSlug
+    seo(coverageArea: $area) {
+      metaTitle
+      metaDescription
+      metaRobotsFollow
+      metaRobotsIndex
+      seoPageTitle
+      seoDefinition
+      seoBreadcrumb
+    }
+    qaBlocks {
+      question
+      answer
+    }
+  }
+  GetTargetedCompanies(
+    input: {headingId: $headingId, area: $area, state: $state, text: $text, zip: $zip, distance: $distance, filters: $filters}
+    limit: $targetedCompaniesLimit
+  ) @include(if: $withTargetedCompanies) {
+    tgramsId
+  }
+}
+
+fragment CompanyFromSearchResultFullInfo on Company {
+  annualSales
+  isMultiLocation
+  logoUrl
+  logoTitle
+  numberEmployees
+  yearFounded
+  isClaimed
+  website
+}
+
+fragment CertificationInfo on CompanyCertification {
+  id
+  code
+  title
+  type
+  tier
+  group
+  scope
+  imageUrl
+  thumbnailUrl
+  url
+  date
+  isActive
+}
+
+fragment CompanyFromSearchResultReduced on Company {
+  tgramsId
+  name
+  xometryVerified
+  isAdvertiser
+  isTopResponder
+  primaryPhone
+  description
+  tier
+  type
+  mainLocationTgramsId
+  mainLocationName
+  otherActivities
+  rank
+  distance
+  heading {
+    headingId
+    name
+    naturalName
+    description
+    url
+  }
+  address {
+    address1
+    address2
+    address3
+    city
+    state
+    stateName
+    zip
+    zip4
+    country
+    county
+    latitude
+    longitude
+  }
+  products(limit: 2) {
+    id
+    itemId
+    name
+    description
+    url
+    imageUrl
+    isCad
+    itemCount
+    type
+  }
+  catalogType
+  videos(limit: null) {
+    id
+    title
+    description
+    duration
+    url
+    image
+    label
+    text
+    player
+  }
+}

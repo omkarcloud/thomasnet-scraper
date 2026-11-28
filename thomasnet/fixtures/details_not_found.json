@@ -1,0 +1,1 @@
+{"errors":[{"message":"Company not found [999999999].","locations":[{"line":2,"column":3}],"path":["GetCompany"],"extensions":{"code":"NOT_FOUND","source":"company-v3:CompanyDataSource.getCompany"}}],"data":{"GetCompany":null}}

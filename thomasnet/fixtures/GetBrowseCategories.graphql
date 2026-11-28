@@ -1,0 +1,41 @@
+query GetBrowseCategories($urlSlug: String = null, $offset: Int = 0) {
+  GetBrowseCategory(urlSlug: $urlSlug) {
+    id
+    name
+    description
+    urlSlug
+    categoryCount
+    articleCount
+    articles {
+      title
+      summary
+      urlSlug
+    }
+    whitepaperCount
+    whitepapers {
+      id
+      title
+      summary
+      urlSlug
+      publisher {
+        tgramsId
+        name
+      }
+    }
+    headingCount
+    headings(limit: 150, offset: $offset) {
+      id
+      name
+      naturalName
+      urlSlug
+      companyCount
+    }
+    categories(limit: 150, offset: $offset) {
+      id
+      name
+      urlSlug
+      description
+      categoryCount
+    }
+  }
+}

@@ -1,0 +1,103 @@
+query GetCompanyProducts($tgramsId: String!, $headingId: String, $taxonomyFamilyId: String, $taxonomyFamilyUrlSlug: String, $taxonomyCategoryId: String, $taxonomyCategoryUrlSlug: String, $isCadOnly: Boolean) {
+  GetCompany(input: {tgramsId: $tgramsId, headingId: $headingId}) {
+    ...CompanyBasicInfo
+    products(
+      limit: null
+      taxonomyFamilyId: $taxonomyFamilyId
+      taxonomyFamilyUrlSlug: $taxonomyFamilyUrlSlug
+      taxonomyCategoryId: $taxonomyCategoryId
+      taxonomyCategoryUrlSlug: $taxonomyCategoryUrlSlug
+      isCadOnly: $isCadOnly
+    ) {
+      ...CompanyCatalogProduct
+    }
+  }
+}
+
+fragment CompanyCatalogProduct on CompanyProduct {
+  id
+  name
+  description
+  url
+  imageUrl
+  isCad
+  itemCount
+  itemId
+  type
+  products(limit: 6) {
+    id
+    name
+    itemId
+    itemCount
+    type
+  }
+}
+
+fragment CompanyBasicInfo on Company {
+  tgramsId
+  name
+  logoUrl
+  logoTitle
+  website
+  isClaimed
+  xometryVerified
+  isAdvertiser
+  isTopResponder
+  primaryPhone
+  description
+  descriptionByCompany
+  annualSales
+  numberEmployees
+  yearFounded
+  otherActivities
+  premiums
+  address {
+    address1
+    address2
+    address3
+    city
+    state
+    stateName
+    zip
+    zip4
+    country
+    county
+    latitude
+    longitude
+  }
+  tier
+  type
+  isMultiLocation
+  mainLocationTgramsId
+  mainLocationName
+  locationTypes {
+    id
+    name
+  }
+  heading {
+    headingId
+    name
+    naturalName
+    familyName
+    familyId
+    description
+    url
+  }
+  headings {
+    headingId
+    name
+    familyName
+    description
+    url
+  }
+  personnel {
+    name
+    title
+  }
+  catalogType
+  social {
+    accountId
+    type
+  }
+  isAffiliationPage
+}

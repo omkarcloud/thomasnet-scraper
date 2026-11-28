@@ -1,0 +1,261 @@
+query getCompanyBasicInfo($tgramsId: String!, $headingId: String, $brandId: Int = null, $brandName: String = null, $categoryId: Int, $withCertifications: Boolean = false, $withNews: Boolean = false, $withReducedNews: Boolean = false, $newsLimit: Int = null, $withBrands: Boolean = false, $brandsLimit: Int = null, $withHeadingBrands: Boolean = false, $headingBrandsLimit: Int = null, $withAdditionalInformation: Boolean = false, $withReducedAdditionalInformation: Boolean = false, $AdditionalInformationLimit: Int = null, $withWhitepapers: Boolean = false, $withReducedWhitepapers: Boolean = false, $whitepapersLimit: Int = null, $withProducts: Boolean = false, $withReducedProducts: Boolean = false, $productsLimit: Int = null, $certificationTypes: [CertificationType!], $withFamilies: Boolean = false, $familiesLimit: Int = null, $withVideos: Boolean = false, $withReducedVideos: Boolean = false, $videosLimit: Int = null, $withOtherHeadings: Boolean = false, $otherHeadingsLimit: Int = null, $withCertificationTotals: Boolean = false, $limitPerType: Int = null, $unique: Boolean = false, $withAffiliatedMemberOf: Boolean = false, $withAffiliationFeaturedMembers: Boolean = false, $AffiliationFeaturedMembersLimit: Int = null, $withAffiliationCategory: Boolean = false, $withAffiliationCategories: Boolean = false, $companiesOffset: Int = 0) {
+  GetCompany(
+    input: {tgramsId: $tgramsId, headingId: $headingId, brandId: $brandId, brandName: $brandName}
+  ) {
+    ...CompanyBasicInfo
+    ...CompanyQABlocks
+    certifications(
+      types: $certificationTypes
+      limitPerType: $limitPerType
+      unique: $unique
+    ) @include(if: $withCertifications) {
+      ...CertificationInfo
+    }
+    news(limit: $newsLimit) @include(if: $withNews) {
+      id @include(if: $withNews)
+      ...NewsInfo @skip(if: $withReducedNews)
+    }
+    additionalInformation(limit: $AdditionalInformationLimit, offset: 0) @include(if: $withAdditionalInformation) {
+      id @include(if: $withAdditionalInformation)
+      ...AdditionalInformationInfo @skip(if: $withReducedAdditionalInformation)
+    }
+    brands(limit: $brandsLimit, offset: 0) @include(if: $withBrands) {
+      name
+    }
+    headingBrands(limit: $headingBrandsLimit, offset: 0) @include(if: $withHeadingBrands) {
+      name
+    }
+    whitepapers(limit: $whitepapersLimit, offset: 0) @include(if: $withWhitepapers) {
+      title @include(if: $withWhitepapers)
+      ...WhitepaperInfo @skip(if: $withReducedWhitepapers)
+    }
+    products(limit: $productsLimit) @include(if: $withProducts) {
+      id @include(if: $withProducts)
+      ...CompanyCatalogProduct @skip(if: $withReducedProducts)
+    }
+    families(limit: $familiesLimit, offset: 0) @include(if: $withFamilies) {
+      id
+      name
+    }
+    videos(limit: $videosLimit, offset: 0) @include(if: $withVideos) {
+      id @include(if: $withVideos)
+      ...CompanyVideoInfo @skip(if: $withReducedVideos)
+    }
+    otherHeadings(limit: $otherHeadingsLimit, offset: 0) @include(if: $withOtherHeadings) {
+      headingId
+      name
+      naturalName
+      description
+      url
+    }
+    certificationTotals @include(if: $withCertificationTotals) {
+      type
+      count
+    }
+    affiliatedMemberOf @include(if: $withAffiliatedMemberOf) {
+      tgramsId
+      name
+    }
+    affiliationFeaturedMembers(limit: $AffiliationFeaturedMembersLimit) @include(if: $withAffiliationFeaturedMembers) {
+      company {
+        ...AffiliateCompany
+      }
+      assignedSectors {
+        id
+        name
+      }
+    }
+    affiliationCategories @include(if: $withAffiliationCategories) {
+      id
+      name
+      totalCompaniesCount
+      companies {
+        ...AffiliateCompany
+      }
+    }
+    affiliationCategory(categoryId: $categoryId, offset: $companiesOffset) @include(if: $withAffiliationCategory) {
+      id
+      name
+      totalCompaniesCount
+      companies {
+        ...AffiliateCompany
+      }
+    }
+    affiliationContactUrl
+    affiliationCompanyLabel
+  }
+}
+
+fragment AffiliateCompany on Company {
+  address {
+    state
+    city
+    zip
+  }
+  name
+  description
+  logoUrl
+  logoTitle
+  tgramsId
+  tier
+  type
+}
+
+fragment NewsInfo on CompanyNews {
+  id
+  headline
+  summary
+  pubDate
+  image
+  type
+}
+
+fragment CertificationInfo on CompanyCertification {
+  id
+  code
+  title
+  type
+  tier
+  group
+  scope
+  imageUrl
+  thumbnailUrl
+  url
+  date
+  isActive
+}
+
+fragment WhitepaperInfo on Whitepaper {
+  id
+  slug
+  title
+  shortDescription
+  smallThumbnail
+  thumbnailAlt
+  docUrl
+  pdfUrl
+  headingId
+  publisher {
+    tgramsId
+    name
+  }
+}
+
+fragment CompanyQABlocks on Company {
+  qaBlocks(headingId: $headingId) {
+    question
+    answer
+  }
+}
+
+fragment CompanyVideoInfo on CompanyVideo {
+  id
+  title
+  text
+  description
+  duration
+  url
+  image
+  label
+  player
+  type
+  uploadedDate
+}
+
+fragment AdditionalInformationInfo on CompanyAdditionalInformation {
+  id
+  title
+  description
+  image
+  url
+  section
+  type
+}
+
+fragment CompanyCatalogProduct on CompanyProduct {
+  id
+  name
+  description
+  url
+  imageUrl
+  isCad
+  itemCount
+  itemId
+  type
+  products(limit: 6) {
+    id
+    name
+    itemId
+    itemCount
+    type
+  }
+}
+
+fragment CompanyBasicInfo on Company {
+  tgramsId
+  name
+  logoUrl
+  logoTitle
+  website
+  isClaimed
+  xometryVerified
+  isAdvertiser
+  isTopResponder
+  primaryPhone
+  description
+  descriptionByCompany
+  annualSales
+  numberEmployees
+  yearFounded
+  otherActivities
+  premiums
+  address {
+    address1
+    address2
+    address3
+    city
+    state
+    stateName
+    zip
+    zip4
+    country
+    county
+    latitude
+    longitude
+  }
+  tier
+  type
+  isMultiLocation
+  mainLocationTgramsId
+  mainLocationName
+  locationTypes {
+    id
+    name
+  }
+  heading {
+    headingId
+    name
+    naturalName
+    familyName
+    familyId
+    description
+    url
+  }
+  headings {
+    headingId
+    name
+    familyName
+    description
+    url
+  }
+  personnel {
+    name
+    title
+  }
+  catalogType
+  social {
+    accountId
+    type
+  }
+  isAffiliationPage
+}

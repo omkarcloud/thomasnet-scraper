@@ -1,0 +1,66 @@
+query SearchCatalogs($searchText: String!, $limit: Int = 30, $offset: Int = 0, $filters: [CatalogFilterInput!], $includeDebugSave: Boolean = false, $debugInput: String = "$tnet$") {
+  SearchCatalogs(
+    input: {searchText: $searchText, filters: $filters}
+    options: {useMostSpecificHeadingsOnly: true}
+    pageInput: {limit: $limit, offset: $offset}
+  ) {
+    totalCount
+    debugSave(input: $debugInput) @include(if: $includeDebugSave)
+    filters {
+      name
+      values {
+        name
+        count
+      }
+    }
+    entities {
+      __typename
+      ... on CatalogProduct {
+        ...CatalogSearchResultProduct
+      }
+      ... on CatalogItem {
+        ...CatalogSearchResultItem
+      }
+    }
+  }
+}
+
+fragment CatalogSearchResultProduct on CatalogProduct {
+  id
+  name
+  description
+  imageUrl
+  thomasUrl
+  company {
+    tgramsId
+    name
+    website
+    isClaimed
+    isAdvertiser
+  }
+  attributes(limit: 3) {
+    name
+    values
+  }
+  itemCount
+}
+
+fragment CatalogSearchResultItem on CatalogItem {
+  id
+  name
+  description
+  imageUrl
+  thomasUrl
+  company {
+    tgramsId
+    name
+    website
+    isClaimed
+    isAdvertiser
+  }
+  attributes(limit: 3) {
+    name
+    values
+  }
+  partNumber
+}

@@ -1,0 +1,10 @@
+query GetSuggestions($type: SuggestType!, $text: String!, $area: String, $limit: Int) {
+  GetSuggestions(input: {type: $type, text: $text, area: $area, limit: $limit}) {
+    id
+    title
+    type
+    title
+    subtitle
+    __typename
+  }
+}
